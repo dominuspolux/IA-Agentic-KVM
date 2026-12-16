@@ -1,0 +1,39 @@
+name: "Report a bug or propose a change"
+description: "Report a Python probe or MCP issue, suggest a change or share a test result."
+title: "[Technical] "
+body:
+  - type: markdown
+    attributes:
+      value: "English and Spanish are welcome. Use a synthetic example or summarize a prior bench observation. This issue is public. Omit raw logs, credentials, hostnames, network addresses, client configurations and vulnerability details."
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "What are you sharing?"
+      options:
+        - "Bug report"
+        - "Technical proposal"
+        - "Test result"
+    validations:
+      required: true
+  - type: input
+    id: area
+    attributes:
+      label: "Which part of Pollux Sentinel?"
+      description: "Identify the probe, MCP exchange, test or document. Include the Python version and short commit if relevant."
+      placeholder: "Optional HDMI probe, simulated V4L2 response, Python 3.11"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "What did you observe or what would you change?"
+      description: "For a bug, include steps and the actual result. For a proposal, explain the constraint, the proposed change and any trade-offs."
+      placeholder: "Example proposal: simulate a V4L2 query that times out while the Pi uptime reading succeeds."
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: "What should happen, and how could we verify it?"
+      description: "Describe one expected result. Mark your evidence as a simulation, a bench observation or an untested proposal."
+      placeholder: "The reply should still include the Pi uptime and explain that the HDMI signal could not be determined."

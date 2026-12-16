@@ -1,0 +1,8 @@
+# Copy just this table into an appropriate Codex configuration after reviewing it.
+# Replace the absolute path. This demo never probes hardware.
+[mcp_servers.pollux]
+command = "python3"
+args = ["-I", "-B", "/opt/pollux/pi/sentinel.py", "--mode", "demo", "--scenario", "signal"]
+enabled_tools = ["pollux_status", "pollux_diagnose"]
+startup_timeout_sec = 15
+tool_timeout_sec = 8

@@ -1,0 +1,9 @@
+# Only for an existing private SSH route with verified host key and a restricted account.
+# pollux-bench is a local SSH alias. No hostnames or credentials belong in this file.
+# Have the Pi enforce this exact command for this identity, with all forwarding disabled.
+[mcp_servers.pollux]
+command = "ssh"
+args = ["-T", "-a", "-x", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes", "-o", "ClearAllForwardings=yes", "-o", "ConnectTimeout=5", "pollux-bench", "/usr/bin/python3", "-I", "-B", "/opt/pollux/pi/sentinel.py", "--mode", "pi"]
+enabled_tools = ["pollux_status", "pollux_diagnose"]
+startup_timeout_sec = 20
+tool_timeout_sec = 8

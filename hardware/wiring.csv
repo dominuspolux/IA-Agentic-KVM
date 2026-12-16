@@ -1,0 +1,26 @@
+link_id,route,phase,from_port,to_port,medium,signal_or_supply,acceptance_check,item_ids
+H0,BOTH,existing,Workstation mains lead,Workstation PSU,Existing power cable,Host power,Leave unchanged and separate from Sentinel,HOST
+H1,BOTH,existing,GPU primary output,Monitor input,Existing display cable,Primary video,Record resolution and refresh and HDR and variable refresh,HOST MON
+H2,BOTH,existing,Keyboard USB plug,Workstation USB host port,Existing peripheral lead,Local keyboard input,Remains usable independently of Sentinel,HOST KEY
+H3,BOTH,existing,Mouse USB plug,Workstation USB host port,Existing peripheral lead,Local pointer input,Remains usable independently of Sentinel,HOST MOUSE
+A4,A,observe,OS microSD,Pi 4B microSD slot,Card socket,Local boot and storage,Check OS and driver versions without exporting identifiers,CARD PI4
+A5,A,observe,C790 15-contact CSI output,Pi 4B CAMERA,15-contact 1 mm pitch CSI ribbon,Video to Pi and bridge power from Pi,Verify contact faces and latch alignment with power removed,BRIDGE RIBBON PI4
+A6,A,observe,GPU spare HDMI output,C790 HDMI IN,HDMI type A to A,Secondary video,Confirm mode with non-sensitive test pattern and compare H1,HOST VIDEO BRIDGE
+A7,A,observe,Pi 4B onboard radio,Existing private LAN,Wi-Fi,Optional remote transport for stdio,Local client remains independent of Wi-Fi and no public listener is needed,PI4 LAN
+A8,A,observe,Matched 5.1 V 3 A supply,Pi 4B USB-C,Supply lead,Pi and CSI bridge power,Check total load and stability separately from USB budget,SUPPLY5 PI4
+C1,A,blocked,Pico 2 firmware,USB device function,Proposed TinyUSB HID,Keyboard and pointer reports,No firmware or input permissions are delivered here,PICO
+C2a,A,blocked,Pi UART TX,Pico UART RX,One forward isolator channel,3.3 V logic referenced locally on each side,Verify supplies and local returns and board-specific jumper settings,PI4 UART ISO PICO
+C2b,A,blocked,Pico UART TX,Pi UART RX,One reverse isolator channel,3.3 V logic referenced locally on each side,Do not directly bridge the two power domains,PICO UART ISO PI4
+C3,A,blocked,Workstation USB-A,Pico 2 micro-B through C4,USB 2.0 data and power cable,Host VBUS for Pico and bidirectional USB data,Leave physically disconnected from workstation,HOST PICOUSB GATEA PICO
+C4,A,blocked,Host side of C3,Device side of C3,Independent local interlock,Default-open USB data pair,Require separate fixture evidence for lockout and revocation and power loss,GATEA PICOUSB
+K1,K,observe,Matched V4 Plus supply,V4 Plus DC IN,Kit barrel connector,12 V DC 2 A supply rating,Verify supplied label and never connect to Pi USB-C,SUPPLY12 V4
+K2,K,observe,GPU spare HDMI output,V4 Plus HDMI IN,HDMI type A to A,Secondary video,Verify mode and H1 separately without using HDMI loop-out,HOST VIDEO V4
+K3,K,blocked,Workstation USB-A,V4 Plus USB-C OTG through K5,Kit USB data cable,USB device interface,Leave disconnected and distinguish from USB serial console,HOST OTG GATEK V4
+K4,K,observe,Wireless CM4 and external antenna,Existing private LAN,Wi-Fi,Private status path under evaluation,Confirm reception with actual enclosure and antenna arrangement,V4 ANT LAN
+K5,K,blocked,Host side of K3,OTG side of K3,Independent local interlock,USB data inhibition,Keep disabled until all other access paths and USB roles are reviewed,GATEK OTG
+K6,K,observe,Prepared PiKVM OS microSD,V4 Plus card slot,Kit storage,Local boot and storage,Confirm prepared card is present and record software version,V4CARD V4
+B1,A,optional,Pi USB-A host port,Temperature probe micro-B,USB 2.0 A to micro-B,Sensor power and data,Direct option only and mutually exclusive with B4,PI4 TEMPUSB TEMP
+B2,A,optional,Pi USB-A 3.0 host port,Hub upstream socket,USB-A to wide Micro-B 3.0,Hub upstream data,Check actual connectors and approved power mode,PI4 HUBUSB HUB
+B3,A,optional,External hub supply,Hub external power input,Revision-specific harness,Separate supply only in external power mode,Leave open until input polarity and load and backfeed are checked,HUBPSU HUB
+B4,A,optional,Hub downstream port 2,Temperature probe micro-B,Reuse B1 cable,Alternate sensor power and data,Use this instead of B1 if a validated hub is fitted,HUB TEMPUSB TEMP
+B5,A,optional,Hub downstream port 1,UVC camera via privacy cutoff,Camera USB cable,Camera power and video,Leave unplugged until camera is off at boot and on expiry,HUB CAMLOCK CAM

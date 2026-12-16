@@ -1,0 +1,25 @@
+name: "Ask for help"
+description: "Get help with Python tests, Raspberry Pi readings, MCP over stdio or contributing."
+title: "[Help] "
+body:
+  - type: markdown
+    attributes:
+      value: "English and Spanish are welcome. GitHub issues are public. Never share email addresses, credentials, private paths, network details, configuration files or access to your computer."
+  - type: textarea
+    id: question
+    attributes:
+      label: "What would you like to understand or accomplish?"
+      description: "Start with one question. Mention the page or section if relevant."
+      placeholder: "Can I test the MCP server with simulated readings before I have a Raspberry Pi?"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "Where did you get stuck?"
+      description: "Mention the operating system, Python version or MCP client if relevant. Say whether you used simulated readings or a physical Pi. Paraphrase any error with fictional values."
+  - type: textarea
+    id: tried
+    attributes:
+      label: "What have you already tried?"
+      description: "A short list helps others avoid repeating the same suggestions."

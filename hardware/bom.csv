@@ -1,0 +1,31 @@
+item_id,route,phase,qty,component,reference_or_requirement,check_before_use,reference_url
+HOST,BOTH,existing,1,Workstation,Spare GPU HDMI output plus a separate main display output,Keep existing host power supply and mains lead unchanged,
+MON,BOTH,existing,1,Primary monitor with direct cable,DisplayPort shown as an example,Retain the existing direct GPU cable and baseline display mode,
+KEY,BOTH,existing,1,Local keyboard,USB input to workstation,Keep directly connected to the workstation,
+MOUSE,BOTH,existing,1,Local mouse,USB input to workstation,Keep directly connected to the workstation,
+LAN,BOTH,existing,1,Private local network,Wi-Fi in range of the desk,Confirm local routing and that no console is published,
+VIDEO,BOTH,observe,1,HDMI cable,Adafruit 608 type A male to type A male 1 m,Check actual connector types and reach and avoid duplicate kit cables,https://www.adafruit.com/product/608
+PI4,A,observe,1,Raspberry Pi 4 Model B,SC0193 2 GB with onboard Wi-Fi,Confirm board revision and access to CAMERA connector,https://www.raspberrypi.com/products/raspberry-pi-4-model-b/
+CARD,A,observe,1,microSD,Raspberry Pi SC1628 32 GB with Raspberry Pi OS Lite,Confirm OS and kernel compatibility with capture driver,https://www.raspberrypi.com/software/operating-systems/
+BRIDGE,A,observe,1,Geekworm C790,TC358743XBG HDMI to CSI-2,Verify matching board revision and two-lane support on Pi 4B,https://wiki.geekworm.com/C790
+RIBBON,A,observe,1,CSI ribbon for C790,15 contacts 1 mm pitch 150 mm expected in kit,Confirm exposed contacts at both ends and installed orientation,https://wiki.geekworm.com/C790
+SUPPLY5,A,observe,1,Raspberry Pi 15 W supply,Official 5.1 V 3 A USB-C,Verify region and available current under capture load,https://www.raspberrypi.com/products/type-c-power-supply/
+MOUNT,A,observe,1,Insulated bench carrier,Nonconductive supports for Pi and C790,Verify standoffs and ribbon clearance from the actual boards,https://datasheets.raspberrypi.com/rpi4/raspberry-pi-4-mechanical-drawing.pdf
+PICO,A,blocked,1,Raspberry Pi Pico 2,SC1631 RP2350 with micro-B and future USB HID firmware,Requires a dedicated input design with no events at startup,https://datasheets.raspberrypi.com/pico/pico-2-datasheet.pdf
+ISO,A,blocked,1,TI ISO7721DEVM,Evaluation module with one channel per direction,Lab only and separate 3.3 V domains with local returns,https://www.ti.com/tool/ISO7721DEVM
+UART,A,blocked,1,UART harness set,Two separately powered sides for Pi and Pico,Draw per-revision connectors and verify EVM jumpers before fabrication,https://www.ti.com/lit/pdf/SLAU695
+PICOUSB,A,blocked,1,USB 2.0 data cable,StarTech UUSBHAUB1M USB-A to micro-B 1 m,Physical disconnect design may require additional connectors,https://media.startech.com/cms/pdfs/uusbhaub1m_datasheet.pdf
+GATEA,A,blocked,1,Independent local USB inhibit,Unbuilt board with local hardware override and default-open data switch,TS3USB221A is a candidate part only and requires a complete interlock design,https://www.ti.com/product/TS3USB221A
+V4,K,observe,1,PiKVM V4 Plus,Assembled unit with wireless CM4 required for this design,Confirm exact model and supplier bundle contents,https://docs.pikvm.org/v4/
+V4CARD,K,observe,1,PiKVM OS microSD,Expected in V4 Plus bundle,Verify image version and local access restrictions,https://docs.pikvm.org/v4/
+SUPPLY12,K,observe,1,PiKVM V4 Plus supply,Matched 12 V DC 2 A barrel adapter expected in kit,Confirm label and regional adapter against supplied unit,https://docs.pikvm.org/v4/v4plus_datasheet.pdf
+ANT,K,observe,1,External CM4 Wi-Fi antenna kit,Raspberry Pi SC0480 candidate,Check radio and antenna compatibility with metal case,https://docs.pikvm.org/wifi/
+OTG,K,blocked,1,PiKVM OTG data cable,USB-A to USB-C data cable expected in kit,Distinguish OTG from serial console and disable virtual media,https://docs.pikvm.org/msd/
+GATEK,K,blocked,1,Independent OTG input inhibit,Unbuilt hardware lock for kit interface,Validate USB-C roles and all alternate control paths including local API,https://docs.pikvm.org/api/
+TEMP,A,optional,1,Intake air sensor,Yocto-Temperature TMPSENS1,Measures local air only and requires a driver and insulated mount,https://www.yoctopuce.com/EN/products/usb-sensors/yocto-temperature
+TEMPUSB,A,optional,1,Sensor cable,StarTech UUSBHAUB1M USB-A to micro-B 1 m,Use a separate cable from the blocked input path,https://media.startech.com/cms/pdfs/uusbhaub1m_datasheet.pdf
+CAM,A,optional,1,Wired UVC camera,Arducam UB0235 720p candidate with 1 m data cable,Check focus and privacy crop and confirm microphone-free variant,https://docs.arducam.com/UVC-Camera/USB2-UVC-Camera-Kit/Specs-and-Selection-Guide/
+CAMLOCK,A,optional,1,Camera privacy assembly,Opaque cover and independent normally-off power cutoff,Keep camera unplugged until loss of power and expiry both close access,
+HUB,A,optional,1,Switchable USB hub,Yepkit YKUSH 3,Default hub port state cannot enforce camera privacy,https://ykushboards.yepkit.com/docs/ykush3/reference/intro/
+HUBUSB,A,optional,1,Hub upstream data cable,StarTech USB3AUB50CMB USB-A to Micro-B 3.0 0.5 m,Confirm wide upstream socket and bundled cable,https://www.startech.com/en-us/products/usb3aub50cmb
+HUBPSU,A,optional,1,External hub supply,Exact supply and harness undecided,Only for validated external power mode after reviewing current and backfeed,https://www.yepkit.com/uploads/documents/9f39a_ykush3-datasheet.pdf

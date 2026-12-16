@@ -1,0 +1,27 @@
+name: "Share a use case"
+description: "Tell us what evidence you would need from a Raspberry Pi when access to a PC fails."
+title: "[Feedback] "
+body:
+  - type: markdown
+    attributes:
+      value: "English and Spanish are welcome. A fictional example is enough. This issue is public. Omit personal details, device identifiers, network addresses, credentials and screenshots."
+  - type: textarea
+    id: situation
+    attributes:
+      label: "What were you trying to do?"
+      description: "Describe what was running, what stopped responding and what was at risk."
+      placeholder: "I left a render running overnight. The extension disconnected, and I could not tell whether the render was still progressing."
+    validations:
+      required: true
+  - type: textarea
+    id: decision
+    attributes:
+      label: "Which observation would help you decide what to do next?"
+      description: "Think about the Pi's uptime, temperature, Wi-Fi interface or optional HDMI input. Tell us if those readings would leave your question unanswered."
+      placeholder: "If the Pi restarted two minutes ago, I would check its power before assuming the PC failed."
+  - type: textarea
+    id: improvement
+    attributes:
+      label: "What should the agent explain more clearly?"
+      description: "Suggest a better answer or a conclusion the agent should avoid."
+      placeholder: "An HDMI signal alone cannot tell me whether my render is progressing."

@@ -1,0 +1,8 @@
+# Local Codex execution environment on the Pi. No HDMI node selected.
+# Do not merge with another [mcp_servers.pollux] table.
+[mcp_servers.pollux]
+command = "/usr/bin/python3"
+args = ["-I", "-B", "/opt/pollux/pi/sentinel.py", "--mode", "pi"]
+enabled_tools = ["pollux_status", "pollux_diagnose"]
+startup_timeout_sec = 15
+tool_timeout_sec = 8

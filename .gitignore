@@ -1,0 +1,33 @@
+# This checkout distributes only source, synthetic tests, technical notes and issue forms.
+# To add a new public file type, review its contents and extend this list deliberately.
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/CONTRIBUTING.md
+!/pi/
+!/pi/*.py
+!/tests/
+!/tests/test_*.py
+!/docs/
+!/docs/*.md
+!/hardware/
+!/hardware/bom.csv
+!/hardware/wiring.csv
+!/examples/
+!/.github/
+!/.github/ISSUE_TEMPLATE/
+!/.github/ISSUE_TEMPLATE/*.yml
+
+# Local material stays private even under otherwise allowed directories.
+.env*
+*local.*
+*secret*
+*credential*
+*private*
+__pycache__/
+
+# Reviewed example configurations only. Personal profiles remain ignored.
+!/examples/codex-demo.toml
+!/examples/codex-pi.toml
+!/examples/codex-private-ssh.toml
